@@ -1,11 +1,19 @@
 import clsx from 'clsx'
 
 export type AppCanvasContainerProps =
-  React.PropsWithChildren<{ className?: string }>
+  React.PropsWithChildren<{
+    canvasRef: React.RefObject<HTMLDivElement | null>
+    className?: string
+  }>
 
 export function AppCanvasContainer({
+  canvasRef,
   className,
   children,
 }: AppCanvasContainerProps) {
-  return <div className={clsx(className)}>{children}</div>
+  return (
+    <div ref={canvasRef} className={clsx(className)}>
+      {children}
+    </div>
+  )
 }
