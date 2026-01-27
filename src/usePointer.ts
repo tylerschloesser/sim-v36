@@ -27,4 +27,13 @@ export function usePointer({
   useEventListener('pointermove', onPointerMove, {
     target: canvasRef,
   })
+
+  const onPointerLeave = useCallback(() => {
+    setState((draft) => {
+      draft.pointer = null
+    })
+  }, [setState])
+  useEventListener('pointerleave', onPointerLeave, {
+    target: canvasRef,
+  })
 }
