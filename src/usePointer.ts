@@ -15,12 +15,13 @@ export function usePointer({
 }: UsePointerArgs): void {
   const onPointerMove = useCallback(
     (e: PointerEvent) => {
-      console.log(e)
       setState((draft) => {
-        draft.pointer = new Vec2(e.clientX, e.clientY)
+        draft.pointer = new Vec2(e.clientX, e.clientY).sub(
+          Vec2.fromElementTopLeft(canvasRef.current),
+        )
       })
     },
-    [setState],
+    [canvasRef, setState],
   )
 
   useEventListener('pointermove', onPointerMove, {

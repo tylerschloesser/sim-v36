@@ -5,6 +5,16 @@ export interface AppCanvasProps {
 }
 
 export function AppCanvas({ state }: AppCanvasProps) {
-  void state
-  return <svg className="w-full h-full"></svg>
+  return (
+    <svg className="w-full h-full">
+      {state.pointer && (
+        <circle
+          cx={state.pointer.x}
+          cy={state.pointer.y}
+          r={10}
+          fill="red"
+        />
+      )}
+    </svg>
+  )
 }

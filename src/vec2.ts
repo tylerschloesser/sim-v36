@@ -84,5 +84,15 @@ export class Vec2 {
     return this.x !== 0 && this.y !== 0
   }
 
+  static fromElementTopLeft(
+    element: HTMLElement | null,
+  ): Vec2 {
+    if (!element) {
+      return Vec2.ZERO
+    }
+    const rect = element.getBoundingClientRect()
+    return new Vec2(rect.left, rect.top)
+  }
+
   static ZERO = new Vec2(0, 0)
 }
