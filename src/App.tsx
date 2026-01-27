@@ -7,7 +7,9 @@ export function App() {
   return (
     <div className={clsx('min-h-svh', 'flex flex-col')}>
       <AppHeader />
-      <AppCanvasContainer>
+      <AppCanvasContainer
+        className={clsx('w-full aspect-4/3')}
+      >
         <AppCanvas />
       </AppCanvasContainer>
     </div>

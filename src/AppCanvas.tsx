@@ -1,3 +1,3 @@
 export function AppCanvas() {
-  return <svg></svg>
+  return <svg className="w-full h-full"></svg>
 }
