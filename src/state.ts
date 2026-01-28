@@ -1,3 +1,4 @@
+import { addAgent } from './addAgent'
 import { generateChunk } from './generateChunk'
 import { Vec2 } from './vec2'
 
@@ -27,6 +28,13 @@ export interface Pointer {
   down: boolean
 }
 
+export type AgentId = `agent-${number}`
+
+export interface Agent {
+  id: AgentId
+  position: Vec2
+}
+
 export interface AppState {
   viewport: Vec2
   pointer: Pointer | null
@@ -34,6 +42,8 @@ export interface AppState {
   nextEntityId: number
   entities: Record<EntityId, Entity>
   chunks: Record<ChunkId, Chunk>
+  nextAgentId: number
+  agents: Record<AgentId, Agent>
 }
 
 export function initState(): AppState {
@@ -44,6 +54,8 @@ export function initState(): AppState {
     nextEntityId: 0,
     entities: {},
     chunks: {},
+    nextAgentId: 0,
+    agents: {},
   }
 
   for (let x = -1; x < 1; x++) {
@@ -52,6 +64,8 @@ export function initState(): AppState {
       generateChunk(draft, position)
     }
   }
+
+  addAgent(draft)
 
   return draft
 }
