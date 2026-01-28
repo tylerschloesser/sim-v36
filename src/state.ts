@@ -28,6 +28,7 @@ export interface Pointer {
 }
 
 export interface AppState {
+  viewport: Vec2
   pointer: Pointer | null
   camera: Vec2
   nextEntityId: number
@@ -37,6 +38,7 @@ export interface AppState {
 
 export function initState(): AppState {
   const draft: AppState = {
+    viewport: Vec2.ZERO,
     pointer: null,
     camera: Vec2.ZERO,
     nextEntityId: 0,

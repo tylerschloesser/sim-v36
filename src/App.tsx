@@ -1,5 +1,6 @@
+import { useSize } from 'ahooks'
 import clsx from 'clsx'
-import { useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import { useImmer } from 'use-immer'
 import { AppCanvas } from './AppCanvas'
 import { AppCanvasContainer } from './AppCanvasContainer'
@@ -7,11 +8,22 @@ import { AppFooter } from './AppFooter'
 import { AppHeader } from './AppHeader'
 import { initState, type AppState } from './state'
 import { usePointer } from './usePointer'
+import { Vec2 } from './vec2'
 
 export function App() {
   const [state, setState] = useImmer<AppState>(initState)
   const canvasRef = useRef<HTMLDivElement>(null)
   usePointer({ canvasRef, setState })
+
+  const viewport = useSize(canvasRef)
+  useEffect(() => {
+    setState((draft) => {
+      draft.viewport = viewport
+        ? new Vec2(viewport.width, viewport.height)
+        : Vec2.ZERO
+    })
+  }, [viewport, setState])
+
   return (
     <div
       className={clsx(
