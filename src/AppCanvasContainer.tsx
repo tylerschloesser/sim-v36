@@ -12,7 +12,10 @@ export function AppCanvasContainer({
   children,
 }: AppCanvasContainerProps) {
   return (
-    <div ref={canvasRef} className={clsx(className)}>
+    <div
+      ref={canvasRef}
+      className={clsx(className, 'select-none')}
+    >
       {children}
     </div>
   )

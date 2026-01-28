@@ -1,6 +1,7 @@
 import { useEventListener } from 'ahooks'
 import { useCallback } from 'react'
 import type { Updater } from 'use-immer'
+import { TILE_SIZE } from './const'
 import type { AppState } from './state'
 import { Vec2 } from './vec2'
 
@@ -16,16 +17,32 @@ export function usePointer({
   const onPointerMove = useCallback(
     (e: PointerEvent) => {
       setState((draft) => {
-        draft.pointer = new Vec2(e.clientX, e.clientY).sub(
+        const position = new Vec2(e.clientX, e.clientY).sub(
           Vec2.fromElementTopLeft(canvasRef.current),
         )
+        if (draft.pointer) {
+          if (draft.pointer.down) {
+            const delta = position.sub(
+              draft.pointer.position,
+            )
+            draft.camera = draft.camera.sub(
+              delta.div(TILE_SIZE),
+            )
+          }
+          draft.pointer.position = position
+        } else {
+          draft.pointer = {
+            position,
+            down: false,
+          }
+        }
       })
     },
     [canvasRef, setState],
   )
 
   useEventListener('pointermove', onPointerMove, {
-    target: canvasRef,
+    target: document,
   })
 
   const onPointerLeave = useCallback(() => {
@@ -34,6 +51,40 @@ export function usePointer({
     })
   }, [setState])
   useEventListener('pointerleave', onPointerLeave, {
+    target: document,
+  })
+
+  const onPointerDown = useCallback(
+    (e: PointerEvent) => {
+      setState((draft) => {
+        const position = new Vec2(e.clientX, e.clientY).sub(
+          Vec2.fromElementTopLeft(canvasRef.current),
+        )
+        if (draft.pointer) {
+          draft.pointer.position = position
+          draft.pointer.down = true
+        } else {
+          draft.pointer = {
+            position,
+            down: true,
+          }
+        }
+      })
+    },
+    [canvasRef, setState],
+  )
+  useEventListener('pointerdown', onPointerDown, {
     target: canvasRef,
+  })
+
+  const onPointerUp = useCallback(() => {
+    setState((draft) => {
+      if (draft.pointer) {
+        draft.pointer.down = false
+      }
+    })
+  }, [setState])
+  useEventListener('pointerup', onPointerUp, {
+    target: document,
   })
 }
