@@ -1,3 +1,4 @@
+import { generateChunk } from './generateChunk'
 import { Vec2 } from './vec2'
 
 export interface Entity {
@@ -42,5 +43,13 @@ export function initState(): AppState {
     entities: {},
     chunks: {},
   }
+
+  for (let x = -1; x < 1; x++) {
+    for (let y = -1; y < 1; y++) {
+      const position = new Vec2(x, y)
+      generateChunk(draft, position)
+    }
+  }
+
   return draft
 }
