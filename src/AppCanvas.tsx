@@ -23,9 +23,9 @@ export function AppCanvas({ state }: AppCanvasProps) {
         {Object.values(state.chunks).map((chunk) => (
           <ChunkContainer key={chunk.id} chunk={chunk} />
         ))}
+        <PointerContainer state={state} />
       </g>
       <GridContainer state={state} />
-      <PointerContainer state={state} />
     </svg>
   )
 }
