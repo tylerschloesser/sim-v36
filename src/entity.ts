@@ -1,3 +1,5 @@
+import { isInteger } from 'lodash-es'
+import invariant from 'tiny-invariant'
 import { CHUNK_SIZE } from './const'
 import type {
   AppState,
@@ -25,6 +27,10 @@ export function isBuildValid(
   position: Vec2,
   size: Vec2,
 ): boolean {
+  invariant(isInteger(position.x))
+  invariant(isInteger(position.y))
+  invariant(isInteger(size.x))
+  invariant(isInteger(size.y))
   for (let x = 0; x < size.x; x++) {
     for (let y = 0; y < size.y; y++) {
       const chunkX = Math.floor(

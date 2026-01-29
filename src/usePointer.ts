@@ -1,10 +1,13 @@
 import { useEventListener } from 'ahooks'
 import { useCallback } from 'react'
+import invariant from 'tiny-invariant'
 import type { Updater } from 'use-immer'
 import { addJob } from './addJob'
 import { TILE_SIZE } from './const'
+import { getSize, isBuildValid } from './entity'
 import { getPointerHit } from './pointer'
-import type { AppState } from './state'
+import type { AppState, Entity, EntityId } from './state'
+import { screenToWorld } from './translate'
 import { Vec2 } from './vec2'
 
 export interface UsePointerArgs {
@@ -85,9 +88,42 @@ export function usePointer({
         const position = new Vec2(e.clientX, e.clientY).sub(
           Vec2.fromElementTopLeft(canvasRef.current),
         )
-        const hit = getPointerHit(draft, position)
-        if (hit?.entity?.type === 'tree') {
-          addJob(draft, hit.entity.id)
+        if (draft.build) {
+          const entitySize = getSize(draft.build.type)
+          const entityPosition = screenToWorld(
+            draft,
+            position,
+          )
+            .sub(entitySize.div(2))
+            .map(Math.round)
+          if (
+            isBuildValid(draft, entityPosition, entitySize)
+          ) {
+            const id: EntityId = `entity-${draft.nextEntityId++}`
+            invariant(!draft.entities[id])
+            let entity: Entity
+            switch (draft.build.type) {
+              case 'home': {
+                entity = {
+                  id,
+                  type: 'home',
+                  position: entityPosition,
+                  size: entitySize,
+                  inventory: {},
+                }
+                break
+              }
+              default: {
+                invariant(false)
+              }
+            }
+            draft.entities[id] = entity
+          }
+        } else {
+          const hit = getPointerHit(draft, position)
+          if (hit?.entity?.type === 'tree') {
+            addJob(draft, hit.entity.id)
+          }
         }
         if (draft.pointer) {
           draft.pointer.down = false

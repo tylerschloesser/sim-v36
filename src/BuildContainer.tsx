@@ -1,6 +1,7 @@
 import { TILE_SIZE } from './const'
 import { getSize, isBuildValid } from './entity'
 import type { AppState } from './state'
+import { screenToWorld } from './translate'
 
 export interface BuildContainerProps {
   state: AppState
@@ -14,10 +15,10 @@ export function BuildContainer({
   }
   const size = getSize(state.build.type)
 
-  const position = state.pointer.position
-    .sub(state.viewport.div(2))
-    .div(TILE_SIZE)
-    .add(state.camera)
+  const position = screenToWorld(
+    state,
+    state.pointer.position,
+  )
     .sub(size.div(2))
     .map(Math.round)
 
