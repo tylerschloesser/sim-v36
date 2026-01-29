@@ -2,14 +2,14 @@ import invariant from 'tiny-invariant'
 import { AGENT_SPEED, TICK_RATE } from './const'
 import { getCenter } from './entity'
 import { inventoryAdd } from './inventory'
-import type { Agent, AppState, Entity } from './state'
+import type { Agent, AppState, Entity, Job } from './state'
 
 export function tick(draft: AppState): void {
   draft.tick += 1
 
-  const availableJobs = Object.values(draft.jobs).filter(
-    (job) => job.agentId === null,
-  )
+  const availableJobs = Object.values(draft.jobs)
+    .filter((job) => job.agentId === null)
+    .filter((job) => isJobReady(draft, job))
 
   for (const agent of Object.values(draft.agents)) {
     if (agent.jobId === null && availableJobs.length) {
@@ -44,6 +44,19 @@ export function tick(draft: AppState): void {
           delete draft.jobs[job.id]
         }
       }
+    }
+  }
+}
+
+function isJobReady(draft: AppState, job: Job): boolean {
+  switch (job.type) {
+    case 'gather-wood': {
+      return true
+    }
+    case 'deliver-item': {
+      const home = Object.values(draft.entities).at(0)
+      invariant(home?.type === 'home')
+      return (home.inventory[job.item] ?? 0) > 0
     }
   }
 }
