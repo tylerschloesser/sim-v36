@@ -1,7 +1,9 @@
 import { useEventListener } from 'ahooks'
 import { useCallback } from 'react'
 import type { Updater } from 'use-immer'
+import { addJob } from './addJob'
 import { TILE_SIZE } from './const'
+import { getPointerHit } from './pointer'
 import type { AppState } from './state'
 import { Vec2 } from './vec2'
 
@@ -77,13 +79,23 @@ export function usePointer({
     target: canvasRef,
   })
 
-  const onPointerUp = useCallback(() => {
-    setState((draft) => {
-      if (draft.pointer) {
-        draft.pointer.down = false
-      }
-    })
-  }, [setState])
+  const onPointerUp = useCallback(
+    (e: PointerEvent) => {
+      setState((draft) => {
+        const position = new Vec2(e.clientX, e.clientY).sub(
+          Vec2.fromElementTopLeft(canvasRef.current),
+        )
+        const hit = getPointerHit(draft, position)
+        if (hit?.entity?.type === 'tree') {
+          addJob(draft, hit.entity.id)
+        }
+        if (draft.pointer) {
+          draft.pointer.down = false
+        }
+      })
+    },
+    [canvasRef, setState],
+  )
   useEventListener('pointerup', onPointerUp, {
     target: document,
   })

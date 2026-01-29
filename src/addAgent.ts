@@ -6,5 +6,7 @@ export function addAgent(draft: AppState): void {
   draft.agents[id] = {
     id,
     position: Vec2.ZERO,
+    jobId: null,
+    item: null,
   }
 }

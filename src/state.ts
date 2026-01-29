@@ -35,6 +35,8 @@ export type AgentId = `agent-${number}`
 export interface Agent {
   id: AgentId
   position: Vec2
+  jobId: JobId | null
+  item: 'wood' | null
 }
 
 export type JobId = `job-${number}`
@@ -42,6 +44,7 @@ export type JobId = `job-${number}`
 export interface Job {
   id: JobId
   type: 'gather-wood'
+  agentId: AgentId | null
   entityId: EntityId
 }
 

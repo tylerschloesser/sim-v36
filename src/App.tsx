@@ -6,6 +6,7 @@ import { AppCanvas } from './AppCanvas'
 import { AppCanvasContainer } from './AppCanvasContainer'
 import { AppFooter } from './AppFooter'
 import { AppHeader } from './AppHeader'
+import { TICK_INTERVAL } from './const'
 import { initState, type AppState } from './state'
 import { tick } from './tick'
 import { usePointer } from './usePointer'
@@ -27,7 +28,7 @@ export function App() {
 
   useRafInterval(
     useCallback(() => setState(tick), [setState]),
-    100,
+    TICK_INTERVAL,
   )
 
   return (
@@ -45,7 +46,7 @@ export function App() {
       >
         <AppCanvas state={state} />
       </AppCanvasContainer>
-      <AppFooter />
+      <AppFooter state={state} />
     </div>
   )
 }

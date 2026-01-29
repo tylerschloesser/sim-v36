@@ -11,6 +11,7 @@ export function addJob(
   draft.jobs[id] = {
     id,
     type: 'gather-wood',
+    agentId: null,
     entityId,
   }
 }
