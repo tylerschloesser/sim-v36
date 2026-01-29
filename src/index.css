@@ -1,1 +1,8 @@
 @import 'tailwindcss';
+
+.btn {
+  @apply px-4 py-2 border rounded;
+  @apply hover:bg-gray-100;
+  @apply active:bg-gray-200;
+  @apply disabled:opacity-50;
+}

@@ -1,24 +1,56 @@
 import clsx from 'clsx'
 import React, { Fragment } from 'react'
 import invariant from 'tiny-invariant'
+import type { Updater } from 'use-immer'
 import type { AppState, JobType } from './state'
 
 export interface AppFooterProps {
   state: AppState
+  setState: Updater<AppState>
 }
 
 export const AppFooter = React.memo(function AppFooter({
   state,
+  setState,
 }: AppFooterProps) {
   const home = Object.values(state.entities)[0]
   invariant(home.type === 'home')
 
   return (
-    <div className="grid grid-cols-2">
+    <div className="grid grid-cols-3">
       <div>
         <div>Inventory</div>
         <div className={clsx('font-mono')}>
           {JSON.stringify(home.inventory)}
+        </div>
+      </div>
+      <div>
+        <div>Build</div>
+        <div>
+          <button
+            className="btn"
+            disabled={state.build === null}
+            onClick={() => {
+              setState((draft) => {
+                draft.build = null
+              })
+            }}
+          >
+            Cancel
+          </button>
+          <button
+            className="btn"
+            disabled={state.build !== null}
+            onClick={() => {
+              setState((draft) => {
+                draft.build = {
+                  type: 'home',
+                }
+              })
+            }}
+          >
+            Home
+          </button>
         </div>
       </div>
       <div>

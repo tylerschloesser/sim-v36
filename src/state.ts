@@ -25,6 +25,8 @@ export interface HomeEntity extends EntityBase {
 
 export type Entity = TreeEntity | HomeEntity
 
+export type EntityType = Entity['type']
+
 export type EntityId = `entity-${number}`
 
 export interface Tile {
@@ -65,6 +67,10 @@ export interface Job {
   entityId: EntityId
 }
 
+export interface Build {
+  type: EntityType
+}
+
 export interface AppState {
   tick: number
   viewport: Vec2
@@ -77,6 +83,7 @@ export interface AppState {
   agents: Record<AgentId, Agent>
   nextJobId: number
   jobs: Record<JobId, Job>
+  build: Build | null
 }
 
 export function initState(): AppState {
@@ -92,6 +99,7 @@ export function initState(): AppState {
     agents: {},
     nextJobId: 0,
     jobs: {},
+    build: null,
   }
 
   for (let x = -1; x < 1; x++) {

@@ -46,7 +46,7 @@ export function App() {
       >
         <AppCanvas state={state} />
       </AppCanvasContainer>
-      <AppFooter state={state} />
+      <AppFooter state={state} setState={setState} />
     </div>
   )
 }
