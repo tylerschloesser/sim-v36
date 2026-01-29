@@ -7,7 +7,7 @@ import { addJob } from './addJob'
 import { TILE_SIZE } from './const'
 import { getSize, isBuildValid } from './entity'
 import { getPointerHit } from './pointer'
-import type { AppState } from './state'
+import type { AppState, HomeEntity } from './state'
 import { screenToWorld } from './translate'
 import { Vec2 } from './vec2'
 
@@ -107,10 +107,14 @@ export function usePointer({
                   return {
                     id,
                     type: 'home',
+                    state: {
+                      type: 'build',
+                      jobIds: new Set(),
+                    },
                     position: entityPosition,
                     size: entitySize,
                     inventory: {},
-                  }
+                  } satisfies HomeEntity
                 }
                 default: {
                   invariant(false)
@@ -121,7 +125,13 @@ export function usePointer({
         } else {
           const hit = getPointerHit(draft, position)
           if (hit?.entity?.type === 'tree') {
-            addJob(draft, hit.entity.id)
+            const entityId = hit.entity.id
+            addJob(draft, (id) => ({
+              id,
+              type: 'gather-wood',
+              agentId: null,
+              entityId,
+            }))
           }
         }
         if (draft.pointer) {

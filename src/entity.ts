@@ -6,6 +6,7 @@ import type {
   ChunkId,
   Entity,
   EntityType,
+  Inventory,
 } from './state'
 import { Vec2 } from './vec2'
 
@@ -19,6 +20,21 @@ export function getSize(entityType: EntityType): Vec2 {
       return new Vec2(1, 1)
     case 'home':
       return new Vec2(2, 2)
+  }
+}
+
+export function getRecipe(
+  entityType: EntityType,
+): Inventory {
+  switch (entityType) {
+    case 'home': {
+      return {
+        wood: 10,
+      }
+    }
+    default: {
+      invariant(false)
+    }
   }
 }
 

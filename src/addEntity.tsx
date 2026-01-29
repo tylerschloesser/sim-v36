@@ -1,10 +1,13 @@
 import invariant from 'tiny-invariant'
+import { addJob } from './addJob'
 import { CHUNK_SIZE } from './const'
+import { getRecipe } from './entity'
 import type {
   AppState,
   ChunkId,
   Entity,
   EntityId,
+  Item,
 } from './state'
 
 export function addEntity(
@@ -42,6 +45,21 @@ export function addEntity(
       invariant(tile)
       invariant(tile.entityId === null)
       tile.entityId = id
+    }
+  }
+
+  if (entity.state.type === 'build') {
+    const recipe = getRecipe(entity.type)
+    for (const [item, amount] of Object.entries(recipe)) {
+      for (let i = 0; i < amount; i++) {
+        addJob(draft, (id) => ({
+          id,
+          type: 'deliver-item',
+          agentId: null,
+          item: item as Item,
+          entityId: entity.id,
+        }))
+      }
     }
   }
 }

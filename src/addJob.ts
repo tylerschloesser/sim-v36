@@ -1,17 +1,9 @@
-import invariant from 'tiny-invariant'
-import type { AppState, EntityId, JobId } from './state'
+import type { AppState, Job, JobId } from './state'
 
 export function addJob(
   draft: AppState,
-  entityId: EntityId,
+  callback: (id: JobId) => Job,
 ): void {
-  invariant(draft.entities[entityId].type === 'tree')
-
   const id: JobId = `job-${draft.nextJobId++}`
-  draft.jobs[id] = {
-    id,
-    type: 'gather-wood',
-    agentId: null,
-    entityId,
-  }
+  draft.jobs[id] = callback(id)
 }

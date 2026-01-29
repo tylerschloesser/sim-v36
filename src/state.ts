@@ -4,8 +4,20 @@ import { addEntity } from './addEntity'
 import { generateChunk } from './generateChunk'
 import { Vec2 } from './vec2'
 
+export interface BuildEntityState {
+  type: 'build'
+  jobIds: Set<JobId>
+}
+
+export interface IdleEntityState {
+  type: 'idle'
+}
+
+export type EntityState = BuildEntityState | IdleEntityState
+
 interface EntityBase {
   id: EntityId
+  state: EntityState
   position: Vec2
   size: Vec2
 }
@@ -58,14 +70,24 @@ export interface Agent {
 
 export type JobId = `job-${number}`
 
-export type JobType = 'gather-wood'
-
-export interface Job {
+export interface GatherWoodJob {
   id: JobId
   type: 'gather-wood'
   agentId: AgentId | null
   entityId: EntityId
 }
+
+export interface DeliverItemJob {
+  id: JobId
+  type: 'deliver-item'
+  agentId: AgentId | null
+  entityId: EntityId
+  item: Item
+}
+
+export type Job = GatherWoodJob | DeliverItemJob
+
+export type JobType = Job['type']
 
 export interface Build {
   type: EntityType
@@ -116,6 +138,7 @@ export function initState(): AppState {
   addEntity(draft, (id) => ({
     id,
     type: 'home',
+    state: { type: 'idle' },
     position: new Vec2(-1, -1),
     size: new Vec2(2, 2),
     inventory: {},
@@ -124,6 +147,7 @@ export function initState(): AppState {
   addEntity(draft, (id) => ({
     id,
     type: 'tree',
+    state: { type: 'idle' },
     position: new Vec2(2, 2),
     size: new Vec2(1, 1),
   }))
