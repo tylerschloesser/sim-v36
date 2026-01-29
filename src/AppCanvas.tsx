@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import { AgentContainer } from './AgentContainer'
 import { ChunkContainer } from './ChunkContainer'
+import { EntityContainer } from './EntityContainer'
 import { GridContainer } from './GridContainer'
 import { PointerContainer } from './PointerContainer'
 import { TILE_SIZE } from './const'
@@ -23,6 +24,12 @@ export function AppCanvas({ state }: AppCanvasProps) {
       <g transform={transform}>
         {Object.values(state.chunks).map((chunk) => (
           <ChunkContainer key={chunk.id} chunk={chunk} />
+        ))}
+        {Object.values(state.entities).map((entity) => (
+          <EntityContainer
+            key={entity.id}
+            entity={entity}
+          />
         ))}
         {Object.values(state.agents).map((agent) => (
           <AgentContainer key={agent.id} agent={agent} />

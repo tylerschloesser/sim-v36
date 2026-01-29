@@ -1,8 +1,10 @@
 import { addAgent } from './addAgent'
+import { addEntity } from './addEntity'
 import { generateChunk } from './generateChunk'
 import { Vec2 } from './vec2'
 
 export interface Entity {
+  type: 'wood'
   id: EntityId
   position: Vec2
   size: Vec2
@@ -66,6 +68,13 @@ export function initState(): AppState {
   }
 
   addAgent(draft)
+
+  addEntity(draft, (id) => ({
+    id,
+    type: 'wood',
+    position: new Vec2(2, 2),
+    size: new Vec2(1, 1),
+  }))
 
   return draft
 }
