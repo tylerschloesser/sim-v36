@@ -1,7 +1,7 @@
 import invariant from 'tiny-invariant'
 import { AGENT_SPEED, TICK_RATE } from './const'
 import { getCenter } from './entity'
-import type { AppState } from './state'
+import type { Agent, AppState, Entity } from './state'
 
 export function tick(draft: AppState): void {
   draft.tick += 1
@@ -24,22 +24,44 @@ export function tick(draft: AppState): void {
       const entity = draft.entities[job.entityId]
 
       if (agent.item === null) {
-        const center = getCenter(entity)
-        invariant(!agent.position.isEqual(center))
-
-        const delta = center.sub(agent.position)
-        const direction = delta.normalize()
-        const velocity = direction.mul(
-          AGENT_SPEED * (1 / TICK_RATE),
-        )
-
-        if (velocity.length() >= delta.length()) {
-          agent.position = center
+        const { arrived } = travelTo(agent, entity)
+        if (arrived) {
           agent.item = 'wood'
-        } else {
-          agent.position = agent.position.add(velocity)
+        }
+      } else {
+        const home = Object.values(draft.entities).at(0)
+        invariant(home?.type === 'home')
+        const { arrived } = travelTo(agent, home)
+        if (arrived) {
+          // TODO store wood in home
+          agent.item = null
+
+          agent.jobId = null
+          delete draft.jobs[job.id]
         }
       }
     }
   }
+}
+
+function travelTo(
+  agent: Agent,
+  entity: Entity,
+): { arrived: boolean } {
+  const center = getCenter(entity)
+  invariant(!agent.position.isEqual(center))
+
+  const delta = center.sub(agent.position)
+  const direction = delta.normalize()
+  const velocity = direction.mul(
+    AGENT_SPEED * (1 / TICK_RATE),
+  )
+
+  const arrived = velocity.length() >= delta.length()
+  if (arrived) {
+    agent.position = center
+  } else {
+    agent.position = agent.position.add(velocity)
+  }
+  return { arrived }
 }
