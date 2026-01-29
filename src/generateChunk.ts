@@ -13,7 +13,7 @@ export function generateChunk(
   const tiles = new Array(CHUNK_SIZE ** 2).fill(null).map(
     () =>
       ({
-        color: `hsl(${Math.floor(Math.random() * 360)}, 50%, 75%)`,
+        color: `hsl(0, 0%, ${(50 + Math.floor(Math.random() * 33)).toFixed(0)}%)`,
         entityId: null,
       }) satisfies Tile,
   )

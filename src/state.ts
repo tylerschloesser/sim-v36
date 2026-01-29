@@ -3,12 +3,21 @@ import { addEntity } from './addEntity'
 import { generateChunk } from './generateChunk'
 import { Vec2 } from './vec2'
 
-export interface Entity {
-  type: 'tree'
+interface EntityBase {
   id: EntityId
   position: Vec2
   size: Vec2
 }
+
+export interface TreeEntity extends EntityBase {
+  type: 'tree'
+}
+
+export interface HomeEntity extends EntityBase {
+  type: 'home'
+}
+
+export type Entity = TreeEntity | HomeEntity
 
 export type EntityId = `entity-${number}`
 
@@ -85,6 +94,13 @@ export function initState(): AppState {
   }
 
   addAgent(draft)
+
+  addEntity(draft, (id) => ({
+    id,
+    type: 'home',
+    position: new Vec2(-1, -1),
+    size: new Vec2(2, 2),
+  }))
 
   addEntity(draft, (id) => ({
     id,

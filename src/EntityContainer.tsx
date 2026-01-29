@@ -19,6 +19,6 @@ export const EntityContainer = React.memo(
       }
     }, [entity.position, entity.size])
 
-    return <rect {...props} fill="red" opacity={0.8} />
+    return <rect {...props} fill="red" opacity={0.5} />
   },
 )
