@@ -2,11 +2,12 @@ import { useEventListener } from 'ahooks'
 import { useCallback } from 'react'
 import invariant from 'tiny-invariant'
 import type { Updater } from 'use-immer'
+import { addEntity } from './addEntity'
 import { addJob } from './addJob'
 import { TILE_SIZE } from './const'
 import { getSize, isBuildValid } from './entity'
 import { getPointerHit } from './pointer'
-import type { AppState, Entity, EntityId } from './state'
+import type { AppState } from './state'
 import { screenToWorld } from './translate'
 import { Vec2 } from './vec2'
 
@@ -99,25 +100,23 @@ export function usePointer({
           if (
             isBuildValid(draft, entityPosition, entitySize)
           ) {
-            const id: EntityId = `entity-${draft.nextEntityId++}`
-            invariant(!draft.entities[id])
-            let entity: Entity
-            switch (draft.build.type) {
-              case 'home': {
-                entity = {
-                  id,
-                  type: 'home',
-                  position: entityPosition,
-                  size: entitySize,
-                  inventory: {},
+            addEntity(draft, (id) => {
+              invariant(draft.build)
+              switch (draft.build.type) {
+                case 'home': {
+                  return {
+                    id,
+                    type: 'home',
+                    position: entityPosition,
+                    size: entitySize,
+                    inventory: {},
+                  }
                 }
-                break
+                default: {
+                  invariant(false)
+                }
               }
-              default: {
-                invariant(false)
-              }
-            }
-            draft.entities[id] = entity
+            })
           }
         } else {
           const hit = getPointerHit(draft, position)
