@@ -4,7 +4,7 @@ import { generateChunk } from './generateChunk'
 import { Vec2 } from './vec2'
 
 export interface Entity {
-  type: 'wood'
+  type: 'tree'
   id: EntityId
   position: Vec2
   size: Vec2
@@ -37,6 +37,14 @@ export interface Agent {
   position: Vec2
 }
 
+export type JobId = `job-${number}`
+
+export interface Job {
+  id: JobId
+  type: 'gather-wood'
+  entityId: EntityId
+}
+
 export interface AppState {
   tick: number
   viewport: Vec2
@@ -47,6 +55,8 @@ export interface AppState {
   chunks: Record<ChunkId, Chunk>
   nextAgentId: number
   agents: Record<AgentId, Agent>
+  nextJobId: number
+  jobs: Record<JobId, Job>
 }
 
 export function initState(): AppState {
@@ -60,6 +70,8 @@ export function initState(): AppState {
     chunks: {},
     nextAgentId: 0,
     agents: {},
+    nextJobId: 0,
+    jobs: {},
   }
 
   for (let x = -1; x < 1; x++) {
@@ -73,7 +85,7 @@ export function initState(): AppState {
 
   addEntity(draft, (id) => ({
     id,
-    type: 'wood',
+    type: 'tree',
     position: new Vec2(2, 2),
     size: new Vec2(1, 1),
   }))
