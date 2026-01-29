@@ -1,3 +1,4 @@
+import { times } from 'lodash-es'
 import { addAgent } from './addAgent'
 import { addEntity } from './addEntity'
 import { generateChunk } from './generateChunk'
@@ -93,7 +94,9 @@ export function initState(): AppState {
     }
   }
 
-  addAgent(draft)
+  times(3, () => {
+    addAgent(draft)
+  })
 
   addEntity(draft, (id) => ({
     id,

@@ -17,6 +17,9 @@ export function tick(draft: AppState): void {
 
       agent.jobId = job.id
       job.agentId = agent.id
+
+      // only assign one job per tick
+      availableJobs.splice(0, availableJobs.length)
     }
 
     if (agent.jobId) {
