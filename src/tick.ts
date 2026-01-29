@@ -1,6 +1,7 @@
 import invariant from 'tiny-invariant'
 import { AGENT_SPEED, TICK_RATE } from './const'
 import { getCenter } from './entity'
+import { inventoryAdd } from './inventory'
 import type { Agent, AppState, Entity } from './state'
 
 export function tick(draft: AppState): void {
@@ -36,7 +37,7 @@ export function tick(draft: AppState): void {
         invariant(home?.type === 'home')
         const { arrived } = travelTo(agent, home)
         if (arrived) {
-          // TODO store wood in home
+          inventoryAdd(home.inventory, agent.item)
           agent.item = null
 
           agent.jobId = null

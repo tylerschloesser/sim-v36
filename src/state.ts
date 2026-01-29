@@ -10,12 +10,17 @@ interface EntityBase {
   size: Vec2
 }
 
+export type Item = 'wood'
+
+export type Inventory = Partial<Record<Item, number>>
+
 export interface TreeEntity extends EntityBase {
   type: 'tree'
 }
 
 export interface HomeEntity extends EntityBase {
   type: 'home'
+  inventory: Inventory
 }
 
 export type Entity = TreeEntity | HomeEntity
@@ -46,10 +51,12 @@ export interface Agent {
   id: AgentId
   position: Vec2
   jobId: JobId | null
-  item: 'wood' | null
+  item: Item | null
 }
 
 export type JobId = `job-${number}`
+
+export type JobType = 'gather-wood'
 
 export interface Job {
   id: JobId
@@ -103,6 +110,7 @@ export function initState(): AppState {
     type: 'home',
     position: new Vec2(-1, -1),
     size: new Vec2(2, 2),
+    inventory: {},
   }))
 
   addEntity(draft, (id) => ({
