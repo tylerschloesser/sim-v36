@@ -1,5 +1,10 @@
 import clsx from 'clsx'
+import type { AppState } from './state'
 
-export function AppHeader() {
-  return <div className={clsx()}>Header</div>
+interface AppHeaderProps {
+  state: AppState
+}
+
+export function AppHeader({ state }: AppHeaderProps) {
+  return <div className={clsx()}>Header {state.tick}</div>
 }

@@ -1,12 +1,13 @@
-import { useSize } from 'ahooks'
+import { useRafInterval, useSize } from 'ahooks'
 import clsx from 'clsx'
-import { useEffect, useRef } from 'react'
+import { useCallback, useEffect, useRef } from 'react'
 import { useImmer } from 'use-immer'
 import { AppCanvas } from './AppCanvas'
 import { AppCanvasContainer } from './AppCanvasContainer'
 import { AppFooter } from './AppFooter'
 import { AppHeader } from './AppHeader'
 import { initState, type AppState } from './state'
+import { tick } from './tick'
 import { usePointer } from './usePointer'
 import { Vec2 } from './vec2'
 
@@ -24,6 +25,11 @@ export function App() {
     })
   }, [viewport, setState])
 
+  useRafInterval(
+    useCallback(() => setState(tick), [setState]),
+    100,
+  )
+
   return (
     <div
       className={clsx(
@@ -32,7 +38,7 @@ export function App() {
         'divide-y divide-black',
       )}
     >
-      <AppHeader />
+      <AppHeader state={state} />
       <AppCanvasContainer
         canvasRef={canvasRef}
         className={clsx('w-full aspect-video')}

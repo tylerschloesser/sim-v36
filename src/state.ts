@@ -38,6 +38,7 @@ export interface Agent {
 }
 
 export interface AppState {
+  tick: number
   viewport: Vec2
   pointer: Pointer | null
   camera: Vec2
@@ -50,6 +51,7 @@ export interface AppState {
 
 export function initState(): AppState {
   const draft: AppState = {
+    tick: 0,
     viewport: Vec2.ZERO,
     pointer: null,
     camera: Vec2.ZERO,
