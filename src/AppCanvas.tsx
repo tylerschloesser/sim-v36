@@ -1,5 +1,6 @@
 import { useMemo } from 'react'
 import { AgentContainer } from './AgentContainer'
+import { BuildContainer } from './BuildContainer'
 import { ChunkContainer } from './ChunkContainer'
 import { EntityContainer } from './EntityContainer'
 import { GridContainer } from './GridContainer'
@@ -31,6 +32,7 @@ export function AppCanvas({ state }: AppCanvasProps) {
             entity={entity}
           />
         ))}
+        <BuildContainer state={state} />
         {Object.values(state.agents).map((agent) => (
           <AgentContainer key={agent.id} agent={agent} />
         ))}
