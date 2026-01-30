@@ -12,3 +12,18 @@ export function inventoryAdd(
 
   inventory[item] = (inventory[item] ?? 0) + count
 }
+
+export function inventorySub(
+  inventory: Inventory,
+  item: Item,
+  count: number = 1,
+): void {
+  invariant(isInteger(count))
+  invariant(count > 0)
+  invariant((inventory[item] ?? 0) >= count)
+
+  inventory[item]! -= count
+  if (inventory[item]! <= 0) {
+    delete inventory[item]
+  }
+}

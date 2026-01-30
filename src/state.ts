@@ -33,6 +33,7 @@ export interface TreeEntity extends EntityBase {
 export interface HomeEntity extends EntityBase {
   type: 'home'
   inventory: Inventory
+  pending: Inventory
 }
 
 export type Entity = TreeEntity | HomeEntity
@@ -132,7 +133,7 @@ export function initState(): AppState {
   }
 
   times(3, () => {
-    addAgent(draft)
+    addAgent(draft, Vec2.ZERO)
   })
 
   addEntity(draft, (id) => ({
@@ -142,6 +143,7 @@ export function initState(): AppState {
     position: new Vec2(-1, -1),
     size: new Vec2(2, 2),
     inventory: {},
+    pending: {},
   }))
 
   addEntity(draft, (id) => ({

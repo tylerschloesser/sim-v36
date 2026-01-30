@@ -52,13 +52,14 @@ export function addEntity(
     const recipe = getRecipe(entity.type)
     for (const [item, amount] of Object.entries(recipe)) {
       for (let i = 0; i < amount; i++) {
-        addJob(draft, (id) => ({
+        const job = addJob(draft, (id) => ({
           id,
           type: 'deliver-item',
           agentId: null,
           item: item as Item,
           entityId: entity.id,
         }))
+        entity.state.jobIds.add(job.id)
       }
     }
   }

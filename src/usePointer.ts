@@ -114,6 +114,7 @@ export function usePointer({
                     position: entityPosition,
                     size: entitySize,
                     inventory: {},
+                    pending: {},
                   } satisfies HomeEntity
                 }
                 default: {
