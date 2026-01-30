@@ -27,3 +27,10 @@ export function inventorySub(
     delete inventory[item]
   }
 }
+
+export function inventoryCount(
+  inventory: Inventory,
+  item: Item,
+): number {
+  return inventory[item] ?? 0
+}

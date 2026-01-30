@@ -2,7 +2,8 @@ import clsx from 'clsx'
 import React, { Fragment } from 'react'
 import invariant from 'tiny-invariant'
 import type { Updater } from 'use-immer'
-import type { AppState, JobType } from './state'
+import { inventoryCount } from './inventory'
+import type { AppState, Item, JobType } from './state'
 
 export interface AppFooterProps {
   state: AppState
@@ -20,8 +21,21 @@ export const AppFooter = React.memo(function AppFooter({
     <div className="grid grid-cols-3">
       <div>
         <div>Inventory</div>
-        <div className={clsx('font-mono')}>
-          {JSON.stringify(home.inventory)}
+        <div className={clsx('grid grid-cols-2')}>
+          {Array.from(
+            new Set([
+              ...Object.keys(home.inventory),
+              ...Object.keys(home.pending),
+            ] as Item[]),
+          ).map((item) => (
+            <Fragment key={item}>
+              <div>{item}</div>
+              <div>
+                {inventoryCount(home.inventory, item) +
+                  inventoryCount(home.pending, item)}
+              </div>
+            </Fragment>
+          ))}
         </div>
       </div>
       <div>
