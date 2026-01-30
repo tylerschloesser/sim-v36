@@ -19,6 +19,22 @@ export const EntityContainer = React.memo(
       }
     }, [entity.position, entity.size])
 
-    return <rect {...props} fill="red" opacity={0.5} />
+    let fill: string
+    switch (entity.type) {
+      case 'home': {
+        fill = 'red'
+        break
+      }
+      case 'tree': {
+        fill = 'green'
+        break
+      }
+      case 'stone': {
+        fill = 'purple'
+        break
+      }
+    }
+
+    return <rect {...props} fill={fill} opacity={0.5} />
   },
 )

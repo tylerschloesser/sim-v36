@@ -39,13 +39,26 @@ export function tick(draft: AppState): void {
       const job = draft.jobs[agent.jobId]
 
       switch (job.type) {
-        case 'gather-wood': {
+        case 'gather-item': {
           const entity = draft.entities[job.entityId]
 
           if (agent.item === null) {
             const { arrived } = travelTo(agent, entity)
             if (arrived) {
-              agent.item = 'wood'
+              switch (job.item) {
+                case 'wood': {
+                  invariant(entity.type === 'tree')
+                  break
+                }
+                case 'stone': {
+                  invariant(entity.type === 'stone')
+                  break
+                }
+                default: {
+                  invariant(false)
+                }
+              }
+              agent.item = job.item
             }
           } else {
             const home = Object.values(draft.entities).at(0)
@@ -103,7 +116,7 @@ export function tick(draft: AppState): void {
 
 function isJobReady(draft: AppState, job: Job): boolean {
   switch (job.type) {
-    case 'gather-wood': {
+    case 'gather-item': {
       return true
     }
     case 'deliver-item': {

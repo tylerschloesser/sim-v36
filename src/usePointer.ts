@@ -125,14 +125,29 @@ export function usePointer({
           }
         } else {
           const hit = getPointerHit(draft, position)
-          if (hit?.entity?.type === 'tree') {
-            const entityId = hit.entity.id
-            addJob(draft, (id) => ({
-              id,
-              type: 'gather-wood',
-              agentId: null,
-              entityId,
-            }))
+          switch (hit?.entity?.type) {
+            case 'tree': {
+              const entityId = hit.entity.id
+              addJob(draft, (id) => ({
+                id,
+                type: 'gather-item',
+                agentId: null,
+                entityId,
+                item: 'wood',
+              }))
+              break
+            }
+            case 'stone': {
+              const entityId = hit.entity.id
+              addJob(draft, (id) => ({
+                id,
+                type: 'gather-item',
+                agentId: null,
+                entityId,
+                item: 'stone',
+              }))
+              break
+            }
           }
         }
         if (draft.pointer) {

@@ -18,6 +18,8 @@ export function getSize(entityType: EntityType): Vec2 {
   switch (entityType) {
     case 'tree':
       return new Vec2(1, 1)
+    case 'stone':
+      return new Vec2(1, 1)
     case 'home':
       return new Vec2(2, 2)
   }
